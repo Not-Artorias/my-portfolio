@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><style id="ld-css">
+#loader{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at 50% 38%,#10192e 0%,#04060c 70%);color:#cfe9ff;font:700 11px Arial,Helvetica,sans-serif;letter-spacing:.28em;text-transform:uppercase;transition:opacity .55s ease,visibility .55s}
+#loader.ld-done{opacity:0;visibility:hidden;pointer-events:none}
+#loader .ld-pack{position:relative;width:58px;height:82px;border-radius:4px;background:linear-gradient(110deg,#aab5c4 0%,#fff 35%,#dfe6ee 55%,#9aa6b6 100%);box-shadow:0 14px 34px rgba(0,0,0,.7),0 0 26px rgba(121,232,255,.25);animation:ldFloat 1.6s ease-in-out infinite;overflow:hidden}
+#loader .ld-pack::before,#loader .ld-pack::after{content:"";position:absolute;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,#8794a6 0 2px,#fff 2px 4px)}
+#loader .ld-pack::before{top:0}#loader .ld-pack::after{bottom:0}
+#loader .ld-pack i{position:absolute;top:0;bottom:0;width:30px;left:-40px;background:linear-gradient(90deg,transparent,rgba(121,232,255,.7),transparent);transform:skewX(-18deg);animation:ldSheen 1.4s linear infinite}
+#loader .ld-bar{width:150px;height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+#loader .ld-bar b{display:block;height:100%;width:40%;background:linear-gradient(90deg,transparent,#79e8ff,transparent);animation:ldBar 1.2s ease-in-out infinite}
+@keyframes ldFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes ldSheen{to{left:80px}}
+@keyframes ldBar{0%{transform:translateX(-120%)}100%{transform:translateX(330%)}}
+</style>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portfolio - Silver Foil Collectible Pack</title>
@@ -3841,6 +3854,8 @@ html, body, .scene, .stage {
 </style>
 </head>
 <body>
+<div id="loader" role="status" aria-live="polite"><div class="ld-pack"><i></i></div><span>Preparing your pack</span><div class="ld-bar"><b></b></div></div>
+
 <div class="scene" id="scene">
   <aside class="hud">
     <div class="eyebrow">CREATIVE WORKSTATION · PORTFOLIO 001</div>
@@ -4645,6 +4660,18 @@ renderPackage();
   updateCardLayoutAndBadge(activeKey);
 })();
 
+</script>
+<script>
+(function(){
+  const loader=document.getElementById('loader'); let done=false;
+  const finish=()=>{ if(done) return; done=true; requestAnimationFrame(()=>requestAnimationFrame(()=>{ loader.classList.add('ld-done'); setTimeout(()=>loader.remove(),700); })); };
+  const urlOf=n=>{ const v=getComputedStyle(document.documentElement).getPropertyValue(n); const m=v.match(/url\((['"]?)(.*?)\1\)/); return m?m[2]:null; };
+  const load=u=>new Promise(r=>{ if(!u) return r(); const im=new Image(); im.onload=()=>(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(r); im.onerror=r; im.src=u; });
+  const ready=Promise.all([load(urlOf('--exact-front-photo')),load(urlOf('--exact-back-photo')),(document.fonts&&document.fonts.ready)||Promise.resolve()]);
+  const loaded=document.readyState==='complete'?Promise.resolve():new Promise(r=>addEventListener('load',r,{once:true}));
+  Promise.all([ready,loaded]).then(finish);
+  setTimeout(finish,10000);
+})();
 </script>
 </body>
 </html>
