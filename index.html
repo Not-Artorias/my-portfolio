@@ -3863,6 +3863,12 @@ html, body, .scene, .stage {
 .video-embed{margin:14px 0 6px}
 .video-embed .ve-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000;border:1px solid rgba(64,91,112,.4);box-shadow:0 4px 12px rgba(37,56,74,.18)}
 .video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-embed .ve-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer;display:block}
+.video-embed .ve-play img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9;transition:opacity .2s,transform .3s;cursor:pointer}
+.video-embed .ve-play:hover img{opacity:1;transform:scale(1.03)}
+.video-embed .ve-btn{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;transition:transform .15s}
+.video-embed .ve-play:hover .ve-btn{transform:scale(1.1)}
+.video-embed .ve-play:focus-visible{outline:3px solid #79e8ff;outline-offset:-3px}
 .video-embed a.ve-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 12px;border-radius:999px;background:#c4302b;color:#fff !important;font:700 11.5px Arial,sans-serif;text-decoration:none}
 .video-embed .ve-cap{margin:0 0 6px;font:800 11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#263541}
 .resume-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -4059,7 +4065,12 @@ const sections = [
         <p>Proposed centralized local solar permit and net metering processing system proof-of-concept for Las Piñas City. It addresses bottlenecks between LGU Electrical Division workflows, Meralco net metering requirements, and RA 9513 / DOE 20-business-day guidelines.</p>
         <div class="video-embed">
           <p class="ve-cap">▶ SOLARIS demo video</p>
-          <div class="ve-frame"><iframe src="https://www.youtube-nocookie.com/embed/KT-tfP5u0h0" title="SOLARIS demo video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <div class="ve-frame">
+            <button type="button" class="ve-play" onclick="playYouTube(this,'KT-tfP5u0h0')" aria-label="Play SOLARIS demo video">
+              <img src="https://i.ytimg.com/vi/KT-tfP5u0h0/hqdefault.jpg" alt="SOLARIS demo video thumbnail" loading="lazy" decoding="async">
+              <span class="ve-btn" aria-hidden="true"><svg viewBox="0 0 68 48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3S12.8.3 7.5 1.7a8.5 8.5 0 0 0-6 6C0 13 0 24 0 24s0 11 1.5 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#e00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
+            </button>
+          </div>
           <a class="ve-link" href="https://youtu.be/KT-tfP5u0h0" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a>
         </div>
         <figure class="project-screenshot solaris-screenshot">
@@ -4157,6 +4168,16 @@ function downloadResumePdf() {
   a.href = url; a.download = 'Juan-Antonio-Jacaria-Resume.pdf';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+function playYouTube(btn, id) {
+  if (location.protocol === 'file:') { window.open('https://youtu.be/' + id, '_blank', 'noopener'); return; }
+  const frame = btn.parentElement, f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+  f.title = 'SOLARIS demo video';
+  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+  f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.replaceChildren(f);
 }
 
 const sectionFor = key => sections.find(section => section.key === key);
